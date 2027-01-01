@@ -37,7 +37,8 @@ test('report recovery is bounded and exhausted work becomes terminal failed', ()
 });
 
 test('successful report channels remain durable and are checked before retry', () => {
-  assert.match(reports, /isReportChannelDelivered\(delivery\.dataSnapshot, telegramChannel\)/u);
+  assert.match(reports, /canSendChannel\(delivery, telegramChannel\)/u);
+  assert.match(reports, /isReportChannelDelivered\(delivery\.dataSnapshot, channel\)/u);
   assert.match(reports, /markChannelDelivered\(delivery, telegramChannel\)/u);
   assert.match(reports, /\.eq\('status', 'generated'\)/u);
 });
